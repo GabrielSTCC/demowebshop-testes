@@ -1,0 +1,204 @@
+npm notice run demowebshop-testes@1.0.0 npx
+npm notice run 'mocha'
+
+
+  US001 — Cadastrar nova conta de cliente
+    ✔ CT01.1 - cadastro com dados válidos (V.I.+1) (1341ms)
+    ✔ CT01.2 - First name vazio (173ms)
+    ✔ CT01.3 - Last name vazio (178ms)
+    ✔ CT01.4 - Email vazio (164ms)
+    ✔ CT01.5 - Password vazia (159ms)
+    ✔ CT01.6 - Email em formato inválido (174ms)
+    ✔ CT01.7 - Email já cadastrado, informado em maiúsculas (3639ms)
+    ✔ CT01.8 - Password com 5 caracteres (V.I.-1) (172ms)
+    ✔ CT01.9 - Confirm password diferente apenas na caixa (170ms)
+    ✔ CT01.10 - Confirm password vazio (168ms)
+    ✔ CT01.11 - cadastro no limite inferior (V.I.), sem Gender (1231ms)
+    1) CT01.12 - cadastro com 254 caracteres (V.S.-1)
+    2) CT01.13 - cadastro com 255 caracteres (V.S.)
+    3) CT01.14 - First name com 256 caracteres (V.S.+1) gera HTTP 500
+    ✔ CT01.15 - Last name com 999 caracteres gera HTTP 500 (1118ms)
+    4) CT01.16 - Password com 256 caracteres (V.S.+1) gera HTTP 500
+
+  US002 — Buscar produtos no catálogo
+    5) CT02.1 - busca válida por 'computer' como visitante
+    ✔ CT02.2 - termo com 2 caracteres (V.I.-1) (791ms)
+    6) CT02.3 - termo com 3 caracteres (V.I.)
+    7) CT02.4 - termo '  COMP  ' com espaços e maiúsculas, autenticado (V.I.+1)
+    ✔ CT02.5 - campo de busca vazio (64ms)
+    8) CT02.6 - campo de busca apenas com espaços
+    ✔ CT02.7 - termo válido sem correspondência (949ms)
+    ✔ CT02.8 - termo com 254 caracteres (V.S.-1) (936ms)
+    ✔ CT02.9 - termo com 255 caracteres (V.S.) (923ms)
+      comportamento observado (CT02.10): "No products were found that matched your criteria."
+    ✔ CT02.10 - termo com 256 caracteres (V.S.+1), oráculo mínimo (927ms)
+
+  US003 — Adicionar gift card virtual ao carrinho
+    ✔ CT03.1 - gift card com todos os dados válidos e Message preenchida (V.I.) (1346ms)
+    ✔ CT03.2 - gift card com Message vazia e Qty 2 (V.I.+1) (537ms)
+    ✔ CT03.3 - Recipient's Name vazio (540ms)
+    ✔ CT03.4 - Recipient's Email em formato inválido (533ms)
+    ✔ CT03.5 - Your Name vazio (529ms)
+    ✔ CT03.6 - Your Email em formato inválido (537ms)
+    ✔ CT03.7 - os quatro campos obrigatórios vazios (520ms)
+    ✔ CT03.8 - Qty igual a 0 (V.I.-1) (540ms)
+    ✔ CT03.9 - Qty negativa (529ms)
+    ✔ CT03.10 - Qty decimal (531ms)
+    ✔ CT03.11 - Qty vazia (529ms)
+    - CT03.12 - gift card sem estoque (não executável: não há gift card virtual com estoque zerado no site público)
+
+  US004 — Configurar e adicionar computador personalizado ao carrinho
+    9) CT04.1 - configuração padrão, sem Software, Qty 1 (V.I.)
+    ✔ CT04.2 - configuração alterada com Software e Qty 2 (V.I.+1) (2121ms)
+    ✔ CT04.3 - Qty igual a 0 (V.I.-1) (500ms)
+    ✔ CT04.4 - Qty negativa (504ms)
+    ✔ CT04.5 - Qty decimal (497ms)
+    ✔ CT04.6 - Qty não numérica (494ms)
+    ✔ CT04.7 - Qty vazia (495ms)
+    - CT04.8 - computador sem estoque (não executável: produto está In stock e não há como zerar o estoque sem acesso administrativo)
+
+  US005 — Aplicar cupom de desconto ou código de gift card no carrinho
+    - CT05.1 - código válido reduz o total (não executável: não há cupom nem gift card válido publicado no site público)
+    ✔ CT05.2 - cupom inexistente (818ms)
+    ✔ CT05.3 - código de gift card inexistente (1187ms)
+    ✔ CT05.4 - cupom em branco (824ms)
+    ✔ CT05.5 - código de gift card apenas com espaços (793ms)
+    ✔ CT05.6 - carrinho vazio (1905ms)
+
+  US006 — Iniciar checkout com aceite dos Termos de Serviço e Billing Address
+    ✔ CT06.1 - checkout sem aceite dos termos (2583ms)
+    ✔ CT06.2 - checkout como visitante (Checkout as Guest) com termos aceitos (4054ms)
+    ✔ CT06.3 - checkout como cliente autenticado com termos aceitos (5116ms)
+    ✔ CT06.4 - Billing Address com dados válidos (4992ms)
+    ✔ CT06.5 - Billing Address com campos obrigatórios em branco (5184ms)
+    ✔ CT06.6 - Billing Address com Email em formato inválido (3927ms)
+
+
+  46 passing (2m)
+  3 pending
+  9 failing
+
+  1) US001 — Cadastrar nova conta de cliente
+       CT01.12 - cadastro com 254 caracteres (V.S.-1):
+
+      AssertionError [ERR_ASSERTION]: erro interno do servidor (HTTP 500) em vez de concluir o cadastro
+
+true !== false
+
+      + expected - actual
+
+      -true
+      +false
+      
+      at registrarComSucesso (file:///home/gabriel/Projects/demowebshop-testes/tests/specs/us001-cadastro.spec.js:43:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (file:///home/gabriel/Projects/demowebshop-testes/tests/specs/us001-cadastro.spec.js:129:5)
+
+  2) US001 — Cadastrar nova conta de cliente
+       CT01.13 - cadastro com 255 caracteres (V.S.):
+
+      AssertionError [ERR_ASSERTION]: erro interno do servidor (HTTP 500) em vez de concluir o cadastro
+
+true !== false
+
+      + expected - actual
+
+      -true
+      +false
+      
+      at registrarComSucesso (file:///home/gabriel/Projects/demowebshop-testes/tests/specs/us001-cadastro.spec.js:43:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (file:///home/gabriel/Projects/demowebshop-testes/tests/specs/us001-cadastro.spec.js:134:5)
+
+  3) US001 — Cadastrar nova conta de cliente
+       CT01.14 - First name com 256 caracteres (V.S.+1) gera HTTP 500:
+
+      AssertionError [ERR_ASSERTION]: cadastro foi concluído (esperado HTTP 500)
+      + expected - actual
+
+
+      at registrarComErroServidor (file:///home/gabriel/Projects/demowebshop-testes/tests/specs/us001-cadastro.spec.js:62:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (file:///home/gabriel/Projects/demowebshop-testes/tests/specs/us001-cadastro.spec.js:138:5)
+
+  4) US001 — Cadastrar nova conta de cliente
+       CT01.16 - Password com 256 caracteres (V.S.+1) gera HTTP 500:
+
+      AssertionError [ERR_ASSERTION]: cadastro foi concluído (esperado HTTP 500)
+      + expected - actual
+
+
+      at registrarComErroServidor (file:///home/gabriel/Projects/demowebshop-testes/tests/specs/us001-cadastro.spec.js:62:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (file:///home/gabriel/Projects/demowebshop-testes/tests/specs/us001-cadastro.spec.js:147:5)
+
+  5) US002 — Buscar produtos no catálogo
+       CT02.1 - busca válida por 'computer' como visitante:
+
+      AssertionError [ERR_ASSERTION]: paginação diferente de 6 por página
+
+'8' !== '6'
+
+      + expected - actual
+
+      -8
+      +6
+      
+      at verificarGrade (file:///home/gabriel/Projects/demowebshop-testes/tests/specs/us002-busca.spec.js:42:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (file:///home/gabriel/Projects/demowebshop-testes/tests/specs/us002-busca.spec.js:55:5)
+
+  6) US002 — Buscar produtos no catálogo
+       CT02.3 - termo com 3 caracteres (V.I.):
+
+      AssertionError [ERR_ASSERTION]: 7 itens na página (máximo 6)
+      + expected - actual
+
+      -false
+      +true
+      
+      at verificarGrade (file:///home/gabriel/Projects/demowebshop-testes/tests/specs/us002-busca.spec.js:41:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (file:///home/gabriel/Projects/demowebshop-testes/tests/specs/us002-busca.spec.js:68:5)
+
+  7) US002 — Buscar produtos no catálogo
+       CT02.4 - termo '  COMP  ' com espaços e maiúsculas, autenticado (V.I.+1):
+
+      AssertionError [ERR_ASSERTION]: 7 itens na página (máximo 6)
+      + expected - actual
+
+      -false
+      +true
+      
+      at verificarGrade (file:///home/gabriel/Projects/demowebshop-testes/tests/specs/us002-busca.spec.js:41:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (file:///home/gabriel/Projects/demowebshop-testes/tests/specs/us002-busca.spec.js:81:5)
+
+  8) US002 — Buscar produtos no catálogo
+       CT02.6 - campo de busca apenas com espaços:
+
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ ''
+- 'Please enter some search keyword'
+
+      + expected - actual
+
+      +Please enter some search keyword
+      
+      at Context.<anonymous> (file:///home/gabriel/Projects/demowebshop-testes/tests/specs/us002-busca.spec.js:94:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+  9) US004 — Configurar e adicionar computador personalizado ao carrinho
+       CT04.1 - configuração padrão, sem Software, Qty 1 (V.I.):
+
+      AssertionError [ERR_ASSERTION]: atributo obrigatório HDD sem opção pré-selecionada
+      + expected - actual
+
+
+      at Context.<anonymous> (file:///home/gabriel/Projects/demowebshop-testes/tests/specs/us004-computador.spec.js:46:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+
+

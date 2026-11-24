@@ -1,0 +1,1802 @@
+              Aplicando Técnicas de Teste de Software:
+                          Demo Web Shop (Tricentis)
+                                       Acesso em:
+                          https://demowebshop.tricentis.com
+
+
+                                         Nomes:
+                        Denise da Silva Santos - Matrícula: 554038
+                      Naum Josafá Dieb da Silva - Matrícula: 500183
+                         Raquel Santos Silva - Matrícula: 567100
+                     Ana Lívia Nascimento Ramos - Matrícula: 540384
+                        Gabriel Santos Teixeira - Matrícula: 515128
+
+
+
+                                   Email dos alunos:
+                                denisesantos23@alu.ufc.br
+                                      E-mail_aluno2
+                                      E-mail_aluno3
+                                      E-mail_aluno4
+                                      E-mail_aluno5
+                                      E-mail_aluno6
+
+
+
+
+                           Professor: Dr. Jacilane Rabelo
+
+                VERIFICAÇÃO E VALIDAÇÃO DE SOFTWARE​
+                                   ​
+                               Resumo:
+
+O presente relatório corresponde à correção da primeira parte do trabalho prático da
+disciplina de Verificação e Validação. O produto a ser analisado é o Demo Web Shop,
+loja virtual pública mantida pela Tricentis sobre a plataforma nopCommerce. O
+documento tem como finalidade contextualizar o sistema, descrever um cenário geral de
+uso e especificar seis user stories originais, cada uma com um cenário de sucesso e um
+de insucesso - totalizando doze cenários - acompanhadas de campos obrigatórios, regras
+de negócio e critérios de aceite no formato exigido pelo template disponibilizado.
+
+
+
+
+                                                                                    1
+As mensagens de validação transcritas neste texto são as exibidas pelo próprio sistema.
+O exemplo de login e senha do template não foi contabilizado, apenas utilizado como
+demonstração.
+
+1.​    O Sistema Testado: Demo Web Shop
+
+1.1​   Definição do Sistema ()
+O comércio eletrônico passou a ser um canal essencial para a aquisição de livros,
+computadores, eletrônicos e demais bens de consumo. Quando esses sistemas não são
+especificados nem verificados com rigor, os efeitos recaem sobre o consumidor e sobre
+o lojista: pedido confirmado com item errado, cobrança divergente do total exibido,
+cadastro duplicado, cupom que não reduz o valor, checkout bloqueado sem orientação
+clara ou dados pessoais gravados de forma inconsistente. Em escala, essas falhas geram
+prejuízo financeiro, retrabalho de atendimento e perda de confiança no canal digital —
+problema especialmente grave para quem depende da loja virtual por distância
+geográfica ou por restrição de horário das lojas físicas.
+Uma solução computacional para esse problema é uma loja virtual com catálogo,
+cadastro de cliente, busca, montagem de pedido, aplicação de benefícios (cupom e
+cartão-presente) e finalização de compra com aceite explícito das condições de uso. O
+Demo Web Shop implementa exatamente esse conjunto de capacidades em um ambiente
+público, sem transação financeira real, o que o torna adequado tanto para treinar
+verificação e validação quanto para simular o comportamento de uma loja
+nopCommerce em produção.
+Se um sistema com essas regras estiver corretamente implementado, o cliente consegue
+descobrir o produto, configurar variações (por exemplo, processador e memória de um
+computador), enviar um gift card com destinatário válido, conferir o total no carrinho e
+só avançar ao pagamento depois de aceitar os termos. O lojista, por sua vez, reduz
+pedidos inválidos e aumenta a previsibilidade do funil de compra.
+                 Link do sistema: https://demowebshop.tricentis.com
+
+
+
+
+                                                                                          2
+Características do sistema:
+   ●​ Catálogo organizado nas categorias Books, Computers (Desktops, Notebooks,
+      Accessories), Electronics, Apparel & Shoes, Digital downloads, Jewelry e Gift
+      Cards.
+   ●​ Conta de cliente (Register / Log in), lista de desejos (Wishlist) e carrinho
+      (Shopping cart).
+   ●​ Busca textual com validação de tamanho mínimo do termo.
+   ●​ Produtos simples (ex.: livro) e produtos configuráveis (ex.: *Build your own
+      computer*, gift card virtual).
+   ●​ Cupom de desconto, código de gift card, estimativa de frete e checkout em
+      etapas (Cart, Address, Shipping, Payment, Confirm, Complete).
+   ●​ Compra autenticada ou como visitante (*Checkout as Guest*), condicionada ao
+      aceite dos Terms of service.
+A Figura 1 apresenta a página inicial, com menu de categorias, busca, newsletter,
+produtos em destaque e atalhos de conta.
+                                  Figura 1 - Tela Home
+
+
+
+
+                                                                  ​
+
+A Figura 2 mostra a categoria Books, exemplo de listagem com preço e ação *Add to
+cart*.
+
+
+
+                                                                                    3
+                              Figura 2 - Categoria Books
+
+
+
+
+A Figura 3 mostra o formulário de cadastro de cliente, ponto de entrada para conta
+persistente no sistema.
+                              Figura 3 - Tela de cadastro
+
+
+
+
+                                                                                4
+A Figura 4 mostra o formulário de login, ação que permite que o usuário cadastrado
+acesse sua conta.
+                                  Figura 4 - Tela de login
+
+
+
+
+A figura 5 mostra a tela de “Shopping Cart”, o usuário consegue adicionar ao carrinho
+produtos do seu interesse.
+                    Figura 5 - Tela Shopping Cart (Carrinho de Compras)
+
+
+
+
+                                                                                   5
+1.2​     Definição dos Artefatos ()​
+
+Cenário geral de uso do sistema:
+Uma      pessoa     interessada    em      montar  um     pedido na loja acessa
+https://demowebshop.tricentis.com. Ela pode criar uma conta (gênero, nome,
+sobrenome, e-mail e senha) ou permanecer como visitante. Em seguida pesquisa um
+produto no campo *Search store*, navega por uma categoria ou abre um item em
+destaque. Quando o produto é um gift card virtual, informa remetente e destinatário
+antes de adicionar ao carrinho; quando é um computador personalizado, escolhe
+processador, memória, disco e sistema operacional e informa uma quantidade positiva.
+No carrinho, confere preço unitário, quantidade e total, pode tentar um cupom ou
+código de gift card, marca o aceite dos termos de serviço e aciona *Checkout*. O
+sistema então pede autenticação ou *Checkout as Guest* e conduz o fluxo Billing →
+Shipping → Payment → Confirm → Complete. Se qualquer regra falhar (termo de
+busca curto, gift card sem e-mail válido, quantidade zero, cupom inexistente ou termos
+não aceitos), a compra não avança e o sistema exibe a mensagem correspondente. Esse
+percurso é a referência das user stories a seguir.
+
+
+US – User Story​
+CE – Cenários de Teste
+
+
+                         [US001] Cadastrar nova conta de cliente
+
+ Descrição:
+
+ Eu, enquanto visitante da loja
+ Quero cadastrar uma conta informando dados pessoais e credenciais
+ Para acessar meu perfil, acompanhar pedidos e concluir compras com os dados já
+ gravados
+
+ Ator                                     Visitante não autenticado
+
+ Prioridade                               Essencial
+
+ Entradas e pré-condições:
+
+       ●​ O visitante acessa a rota ‘/register’ (atalho Register);
+
+       ●​ Ainda não existe sessão autenticada para o e-mail informado;
+
+
+
+
+                                                                                    6
+   ●​ Estão disponíveis os campos Gender, First name, Last name, Email, Password
+      e Confirm password, e o botão *Register*.
+
+
+Saídas e pós-condição:
+
+   ●​ Uma conta de cliente é criada com o e-mail informado;
+
+   ●​ O sistema autentica o novo cliente, apresenta confirmação de cadastro com a
+      mensagem “Your registration completed” e libera o botão para continuar;
+
+   ●​ Em caso de violação de regra, nenhuma conta é criada e as mensagens de
+      validação permanecem no formulário.
+
+
+Cenários de Sucesso -               Dado que o visitante acessa a tela
+Cadastro com dados válidos ainda    *Register*
+não utilizados - CE001(US001)       E o sistema apresenta os campos First name,
+                                    Last name, Email, Password e Confirm
+                                    password
+                                    Quando o visitante informa um First name
+                                    não vazio
+                                    E informa o Last name não vazio
+                                    E informa um Email em formato válido que
+                                    ainda não está cadastrado
+                                    E informa informa uma Password com 6 ou
+                                    mais caracteres
+                                    E informa o mesmo valor em Confirm
+                                    password
+                                    E clica no botão "Register"
+                                    Então o sistema conclui o cadastro e exibe
+                                    uma mensagem de sucesso: “Your registration
+                                    completed”
+                                    E passa a tratar o visitante como cliente
+                                    autenticado
+
+                                    Dado que o visitante acesse a tela de cadastro
+Cenários de Fracasso -
+                                    Quando deixa o First name vazio
+Realizar cadastro sem preencher o
+campo       First     name      -   E preenche os demais campos obrigatórios
+CE002(US001)                        corretamente
+                                    E O usuário seleciona o botão <Register>​
+                                    Então O sistema não conclui o cadastro
+
+
+                                                                                     7
+                                    E A mensagem de validação: “First name is
+                                    required.” aparece no campo correspondente.
+
+
+                                    Dado que o visitante acesse a tela de cadastro
+Realizar cadastro sem preencher o
+Last name - CE003(US001)            Quando deixa o Last name vazio
+                                    E preenche os demais campos obrigatórios
+                                    corretamente
+                                    E O usuário seleciona o botão <Register>​
+                                    Então O sistema não conclui o cadastro
+                                    E A mensagem de validação: “Last name is
+                                    required.” aparece no campo correspondente.
+
+
+                                    Dado que o visitante acesse a tela de cadastro
+Realizar cadastro sem preencher o
+Email - CE004(US001)                Quando deixa o Email vazio
+                                    E preenche os demais campos obrigatórios
+                                    corretamente
+                                    E O usuário seleciona o botão <Register>​
+                                    Então O sistema não conclui o cadastro
+                                    E A mensagem de validação: “Email is
+                                    required.” aparece no campo correspondente.
+
+
+                                    Dado que o visitante acesse a tela de cadastro
+Realizar cadastro sem preencher a
+Password - CE005(US001)             Quando deixa a Password vazia
+                                    E preenche os demais campos obrigatórios
+                                    corretamente
+                                    E O usuário seleciona o botão <Register>​
+                                    Então O sistema não conclui o cadastro
+                                    E A mensagem de validação: “Password is
+                                    required.” aparece no campo correspondente.
+
+
+                                    Dado que o visitante acesse a tela de cadastro
+Realizar cadastro com      Email
+inválido - CE006(US001)             Quando preenche o campo de Email com
+                                    formato inválido (ex: “joao@.com”)
+                                    E preenche os demais campos obrigatórios
+                                    corretamente
+                                    E O usuário seleciona o botão <Register>​
+                                    Então O sistema não conclui o cadastro
+                                    E A mensagem de validação: “Wrong email”
+                                    aparece no campo correspondente.
+
+                                                                                     8
+                                    Dado que o visitante acesse a tela de cadastro
+Realizar cadastro com Email já
+existente - CE007(US001)            Quando preenche o campo de Email com
+                                    formato já cadastrado
+                                    E preenche os demais campos obrigatórios
+                                    corretamente
+                                    E O usuário seleciona o botão <Register>​
+                                    Então O sistema não conclui o cadastro
+                                    E A mensagem de validação: “email is
+                                    registered” aparece no campo correspondente.
+
+
+                                    Dado que o visitante acesse a tela de cadastro
+Realizar     cadastro utilizando
+Password com menos de 6             Quando preenche o campo de Password
+caracteres - CE008(US001)           com menos de 6 caracteres
+                                    E preenche os demais campos obrigatórios
+                                    corretamente
+                                    E O usuário seleciona o botão <Register>​
+                                    Então O sistema não conclui o cadastro
+                                    E A mensagem de validação: “ The password
+                                    should have at least 6 characters. ” aparece no
+                                    campo correspondente.
+
+                                    Dado que o visitante acesse a tela de cadastro
+Realizar cadastro preenchendo o
+campo de Confirm Password           Quando preenche o campo de Confirm
+diferente do campo Password -       Password diferente do campo Password
+CE009(US001)                        E preenche os demais campos obrigatórios
+                                    corretamente
+                                    E O usuário seleciona o botão <Register>​
+                                    Então O sistema não conclui o cadastro
+                                    E A mensagem de validação: “The password
+                                    and confirmation password do not match.”
+                                    aparece no campo correspondente.
+
+                                    Dado que o visitante acesse a tela de cadastro
+Realizar cadastro sem preencher o
+Confirm         Password        -   Quando deixa o Confirm Password vazio
+CE009(US001)                        E preenche os demais campos obrigatórios
+                                    corretamente
+                                    E O usuário seleciona o botão <Register>​
+                                    Então O sistema não conclui o cadastro
+                                    E A mensagem de validação: “Password is
+                                    required.” aparece no campo correspondente.
+
+
+
+
+                                                                                      9
+Campos obrigatórios:
+
+   ●​ O campo First name deve ser obrigatório
+
+   ●​ O campo Last name deve ser obrigatório
+
+   ●​ O campo Email deve ser obrigatório
+
+   ●​ O campo Password deve ser obrigatório
+
+   ●​ O campo Confirm Password deve ser obrigatório
+
+   ●​ O sistema deve impedir o envio se os campos estiverem vazios
+
+
+Regra de Negócio:
+   ●​ RN01. Os campos First name, Last name, Email, Password e Confirm
+      Password são obrigatórios, o campo Gender é opcional. O não preenchimento
+      desses espaços resulta nas seguintes mensagens de validação:
+      First name: “First name is required”
+      Last name: “Last name is required”
+      Email: “Email is required”
+      Password: “Password is required”
+      Confirm Password: “Password is required”
+
+   ●​ RN02. Os campos First name e Last name permitem letras (incluindo
+      acentuação), números e caracteres especiais. O limite mínimo de
+      preenchimento é de 1 caractere e o limite máximo suportado pela aplicação é
+      de 255 caracteres. A submissão de sequências acima deste limite (ex.: 999
+      caracteres) resulta numa exceção não tratada no servidor (Erro HTTP 500).
+
+   ●​ RN03. O campo Email deve obrigatoriamente possuir um formato de
+      endereço eletrônico válido, composto por nome de usuário (local-part), o
+      caractere @ e um domínio válido (ex.: usuario@dominio.com). Aceita letras
+      maiúsculas, minúsculas, números e caracteres especiais padrão (como ponto,
+      hífen e underline). Não exige presença obrigatória de números.
+
+   ●​ RN04. Não é permitido cadastrar um endereço de e-mail que já esteja
+      registrado no sistema. A verificação é case-insensitive, ou seja, o sistema trata
+      letras maiúsculas e minúsculas como equivalentes (por exemplo,
+      TESTE@EXAMPLE.COM e teste@example.com referem-se à mesma
+      conta). Qualquer tentativa de cadastrar um e-mail duplicado é bloqueada com
+      a mensagem de validação: "The specified email already exists".
+
+
+                                                                                      10
+   ●​ RN05. Password deve ter no mínimo 6 caracteres. Mensagem observada:
+      “The password should have at least 6 characters, já o limite máximo
+      suportado pela aplicação é de 255 caracteres. A submissão de sequências
+      acima deste limite (ex.: 999 caracteres) resulta numa exceção não tratada no
+      servidor (Erro HTTP 500). O campo permite a utilização de caracteres
+      especiais e números.
+
+   ●​ RN06. O campo Confirm password deve ser estritamente idêntico ao campo
+      Password, sendo uma comparação case-sensitive (diferencia maiúsculas e
+      minúsculas). Se os valores forem diferentes: O cadastro é bloqueado e o
+      sistema exibe a mensagem de validação: "The password and confirmation
+      password do not match.". Se o campo estiver vazio: O cadastro é bloqueado
+      e o sistema exibe a mensagem de obrigatoriedade: "Password is required."
+      (conforme documentado na RN01).
+
+   ●​ RN07. O sistema impede a persistência da conta enquanto qualquer uma das
+      regras RN01–RN06 for violada
+
+
+
+Critérios de aceite:
+   ●​ Recusa por campos obrigatórios vazios: Deve recusar o envio quando os
+       campos First name, Last name, Email, Password ou Confirm password
+       estiverem vazios, exibindo as mensagens de obrigatoriedade listadas na RN01
+       (exibindo "Password is required." caso a confirmação de senha esteja em
+       branco).
+   ●​ Recusa por formato de e-mail: Deve recusar o preenchimento de Email em
+       formato inválido (sem estrutura padrão com @ e domínio) exibindo a
+       mensagem "Wrong email".
+   ●​ Recusa por e-mail duplicado (case-insensitive): Deve recusar o cadastro de
+       um Email já existente no banco de dados, tratando maiúsculas e minúsculas
+       como idênticas, e exibir a mensagem "The specified email already exists".
+   ●​ Recusa por tamanho mínimo de senha: Deve recusar o preenchimento de
+       Password com menos de 6 caracteres com a mensagem "The password should
+       have at least 6 characters.".
+   ●​ Recusa por divergência na confirmação (case-sensitive): Deve recusar o
+       cadastro quando o campo Confirm password for diferente de Password
+       (diferenciando maiúsculas de minúsculas) com a mensagem "The password
+       and confirmation password do not match.".
+   ●​ Limite máximo suportado: Deve aceitar o preenchimento dos campos de
+       texto (First name, Last name, Email e Password) com até 255 caracteres.
+   ●​ Confirmação e autenticação de sucesso: Deve concluir o cadastro, autenticar
+       o cliente e exibir a mensagem de confirmação "Your registration completed"
+       na tela somente quando todas as regras RN01–RN06 forem satisfeitas.
+
+                                                                                 11
+   ●​ Garantia de não duplicidade: Não deve persistir uma segunda conta na base
+      de dados para o mesmo endereço de e-mail.
+
+
+
+
+                       [US002] Buscar produtos no catálogo
+
+Descrição:
+
+Eu, enquanto visitante ou cliente da loja
+Quero buscar produtos por palavra-chave
+Para localizar itens do catálogo sem percorrer todas as categorias
+
+Ator                                  Visitante ou cliente autenticado
+
+Prioridade                            Essencial
+
+Entradas e pré-condições:
+
+   ●​ A loja está acessível e possui o campo *Search store* no cabeçalho.
+
+   ●​ Existe catálogo publicado (livros, computadores, eletrônicos, gift cards etc.)
+
+
+Saídas e pós-condição:
+
+   ●​ O sistema direciona o usuário para a rota /search e exibe a listagem dos
+      produtos cujo título contenha o termo pesquisado (correspondência por
+      substring e case-insensitive).
+   ●​ Os resultados são exibidos no formato de grade (Grid), ordenados por
+      posição (Sort by: Position) e paginados com limite padrão de 6 itens por
+      página.
+
+
+Cenários de Sucesso -                 Dado que o usuário está em qualquer página
+Busca com termo de 3 ou mais          da loja
+caracteres - CE001(US002)
+                                      E o campo Search store está visível
+                                      Quando informa o termo "computer" no
+                                      campo Search store
+
+
+                                                                                       12
+                                  E aciona o botão Search
+                                  Então o sistema direciona para a página
+                                  /search
+                                  E exibe a listagem contendo apenas os
+                                  produtos cujo título contenha a palavra
+                                  "computer" (de forma case-insensitive)
+                                  E apresenta os resultados na visualização em
+                                  grade (Grid), ordenados por Position
+
+Cenários de Fracasso -            Dado que o usuário está em qualquer página
+                                  da loja
+Termo com menos de 3 caracteres
+- CE002(US002)                    Quando informa um termo com 1 ou 2
+                                  caracteres (ex.: “ab”)
+                                  E aciona *Search*
+                                  Então o sistema não lista produtos
+                                  E exibe a mensagem “Search term minimum
+                                  length is 3 characters”
+
+Cenários de Fracasso -            Dado que o usuário está em qualquer página
+                                  da loja
+Campo de busca vazio ou apenas
+com espaços - CE003(US002)        Quando aciona o botão Search sem
+                                  preencher o campo Search store ou
+                                  informando apenas espaços em branco
+                                  Então o sistema impede a requisição de
+                                  consulta
+                                  E exibe o alerta de validação "Please enter
+                                  some search keyword".
+
+Cenários de Fracasso -            Dado que o usuário está em qualquer página
+                                  da loja
+Busca sem correspondência no
+catálogo - CE004(US002)           Quando informa um termo válido com 3 ou
+                                  mais caracteres que não existe no cadastro de
+                                  produtos (ex.: "xyz999")
+                                  E aciona o botão Search
+                                  Então o sistema direciona para a rota /search
+                                  E não exibe a grade de produtos
+                                  E exibe a mensagem "No products were
+                                  found that matched your criteria."
+
+
+
+                                                                                  13
+Campos obrigatórios:
+
+   ●​ Search store (termo de busca)
+
+
+Regra de Negócio:
+   ●​ RN07. campo Search store é de preenchimento obrigatório para a execução
+      da pesquisa. A submissão do campo em branco ou contendo apenas espaços
+      em branco impede a consulta e exibe um alerta de validação com a
+      mensagem: "Please enter some search keyword".
+   ●​ RN08. Espaços em branco inseridos no início ou no final do termo de busca
+      são automaticamente removidos (trimmed) pela aplicação antes de avaliar o
+      comprimento do termo e executar a pesquisa (ex.: " computer " é processado
+      como "computer").
+   ●​ RN09. Limite Mínimo: Termos de busca com 1 ou 2 caracteres úteis (após o
+      trim) são recusados, exibindo a mensagem: "Search term minimum length is
+      3 characters".
+      Limite Máximo: O campo aceita até 255 caracteres, permitindo a
+      submissão regular sem truncamento ou falhas no servidor.
+   ●​ RN10. Termos contendo entre 3 e 255 caracteres disparam a consulta no
+      catálogo. A pesquisa é realizada por correspondência parcial de texto
+      (substring), case-insensitive, exclusivamente sobre o título dos produtos. Os
+      resultados são exibidos em grade (Grid), ordenados por Position e paginados
+      a cada 6 itens.
+   ●​ RN11. Quando nenhum produto possui o termo pesquisado em seu título, o
+      sistema não exibe a grade de produtos e apresenta a mensagem: "No products
+      were found that matched your criteria.".
+   ●​ RN12. A funcionalidade de busca é pública, podendo ser executada por
+      usuários visitantes (não autenticados) ou autenticados.
+
+
+Critérios de aceite:
+   ●​ Recusa por campo vazio ou espaços: Deve recusar a busca e exibir o alerta
+       "Please enter some search keyword" quando o campo Search store estiver
+       vazio ou preenchido apenas com espaços.
+   ●​ Recusa por tamanho mínimo: Deve recusar termos com 1 ou 2 caracteres
+       úteis (após trimming) e exibir a mensagem "Search term minimum length is 3
+       characters".
+   ●​ Tratamento de espaços nas bordas: Deve remover automaticamente espaços
+       do início e final do termo digitado antes da validação de tamanho e consulta.
+   ●​ Suporte ao limite máximo: Deve processar com sucesso pesquisas com
+       termos de até 255 caracteres sem gerar erro no servidor.
+
+
+
+                                                                                   14
+   ●​ Retorno de busca válida e formato de exibição: Deve listar na rota /search os
+      produtos compatíveis por substring (de forma case-insensitive no título)
+      exibidos em grade, ordenados por Position e com paginação de 6 itens por
+      página.
+   ●​ Mensagem de ausência de resultados: Deve exibir "No products were found
+      that matched your criteria." quando o termo for válido mas não houver
+      correspondência no catálogo.
+   ●​ Acesso público: Não deve exigir autenticação de usuário para utilização da
+      busca.
+
+
+
+
+                 [US003] Adicionar gift card virtual ao carrinho
+
+Descrição:
+
+Eu, enquanto visitante ou cliente
+Quero configurar um cartão-presente virtual com dados de remetente e destinatário
+Para enviá-lo a outra pessoa e utilizá-lo como item do pedido
+
+
+
+Ator                                 Visitante ou cliente autenticado
+
+Prioridade                           Essencial
+
+Entradas e pré-condições:
+
+   ●​ A aplicação está acessível e possui pelo menos um produto cadastrado e ativo
+      na categoria Virtual Gift Card.
+
+   ●​ O usuário está na página de detalhes de um produto da categoria Virtual Gift
+      Card.
+
+   ●​ O formulário da página disponibiliza os campos: Recipient's Name,
+      Recipient's Email, Your Name, Your Email, Message (opcional) e Qty.
+
+
+
+
+                                                                                    15
+Saídas e pós-condição:
+
+   ●​ O sistema adiciona o Virtual Gift Card ao carrinho com a quantidade e os
+      dados do formulário informados: Recipient's Name; Recipient's Email; Your
+      Name; Your Email; Message (opcional) e Qty
+
+   ●​ Incrementa o contador de itens no cabeçalho da página (Shopping cart) e
+      exibe no topo da tela a mensagem de confirmação: "The product has been
+      added to your shopping cart".
+   ●​ Caso ocorra falha de validação ou não preenchimento de campos
+      obrigatórios, o item não é adicionado ao carrinho, o contador no cabeçalho
+      permanece inalterado e a aplicação exibe as mensagens de erro
+      correspondentes no topo da página (ex.: "Enter valid recipient name", "Enter
+      valid recipient email", "Enter valid sender name", "Enter valid sender email").
+
+
+Cenários de Sucesso -                Dado que o usuário está na página de detalhes
+Adição de Gift Card com dados        de um produto Virtual Gift Card
+válidos - CE001(US003)
+                                     E o produto possui estoque disponível
+                                     Quando preenche Recipient's Name com um
+                                     nome válido
+                                     E preenche Recipient's Email com um e-mail
+                                     em formato válido
+                                     E preenche Your Name com um nome válido
+                                     E preenche Your Email com um e-mail em
+                                     formato válido
+                                     E informa uma quantidade inteira positiva em
+                                     Qty (ex.: 1)
+                                     E aciona o botão Add to cart
+                                     Então o sistema exibe a mensagem de
+                                     confirmação "The product has been added to
+                                     your shopping cart"
+                                     E atualiza o contador do carrinho no cabeçalho
+                                     incrementando a quantidade adicionada
+                                     E armazena os dados do presente vinculados
+                                     ao item no carrinho.
+
+Cenários de Fracasso -               Dado que o usuário está na página de
+                                     detalhes de um produto Virtual Gift Card
+
+
+                                                                                     16
+Omisão ou invalidez dos campos        Quando aciona o botão Add to cart sem
+nominais/e-mails - CE002(US003)       preencher um ou mais dos campos
+                                      obrigatórios (Recipient's Name, Recipient's
+                                      Email, Your Name, Your Email) ou
+                                      informando e-mails fora do formato válido
+                                      Então o sistema não adiciona o produto ao
+                                      carrinho
+                                      E exibe no topo da tela a(s) mensagem(ns)
+                                      de validação correspondente(s): "Enter valid
+                                      recipient name", "Enter valid recipient
+                                      email", "Enter valid sender name" ou "Enter
+                                      valid sender email".
+
+Cenários de Fracasso -                Dado que o usuário está na página de
+                                      detalhes de um produto Virtual Gift Card
+Quantidade   inválida        (Zero,
+negativa      ou            vazia)-   Quando informa o valor 0, um número
+CE003(US003)                          negativo ou deixa o campo Qty vazio
+                                      E aciona o botão Add to cart
+                                      Então o sistema não adiciona o produto ao
+                                      carrinho
+                                      E exibe a mensagem de erro "Quantity
+                                      should be positive".
+
+Cenários de Fracasso -                Dado que o usuário acessa a página de um
+                                      produto Virtual Gift Card que esteja com
+Tentativa de compra de Gift Card      estoque zerado no sistema
+sem estoque - CE004(US003)
+                                      Então a aplicação exibe o indicador "Out of
+                                      stock"
+                                      E desabilita ou oculta o botão Add to cart,
+                                      impedindo a submissão do formulário.
+
+Campos obrigatórios:
+
+      ● Recipient's Name
+
+      ● Recipient's Email
+
+      ● Your Name (sender)
+
+      ● Your Email (sender)
+
+
+
+
+                                                                                     17
+       ● Message é opcional
+
+       ● Qty deve ser um inteiro positivo
+
+
+Regra de Negócio:
+   ●​ RN13. Os campos Recipient's Name, Recipient's Email, Your Name e Your
+      Email são de preenchimento obrigatório para a adição do Virtual Gift Card ao
+      carrinho.
+   ●​ RN14. O não preenchimento ou a inserção de formatos inválidos nos e-mails
+      bloqueia a adição ao carrinho e dispara as seguintes mensagens específicas na
+      barra de notificação superior:
+      Recipient's Name ausente: "Enter valid recipient name"
+      Recipient's Email ausente ou inválido: "Enter valid recipient email"
+      Your Name ausente: "Enter valid sender name"
+      Your Email ausente ou inválido: "Enter valid sender email"
+   ●​ RN15. O campo Message é opcional. O seu não preenchimento não impede a
+      inclusão do produto no carrinho nem interfere nas mensagens de validação
+      dos demais campos.
+   ●​ RN16. O campo Qty exige um valor inteiro maior ou igual a 1. Caso o
+      produto esteja sem estoque (Out of stock) ou com quantidade inválida (<= 0
+      ), a adição é bloqueada e a mensagem de erro correspondente é exibida.
+   ●​ RN17. Quando todas as regras RN13 a RN16 são satisfeitas, o produto é
+      vinculado aos dados informados, adicionado ao carrinho, o contador do
+      cabeçalho é atualizado e a notificação de sucesso é exibida: "The product has
+      been added to your shopping cart".
+   ●​ RN18. Os dados nominais, e-mails e a mensagem personalizada são salvos no
+      item do carrinho para processamento do pedido. O envio do Virtual Gift Card
+      (contendo o código de resgate e a mensagem) é realizado por e-mail ao
+      endereço especificado em Recipient's Email somente após a finalização do
+      checkout e confirmação do pagamento. O resgate do valor é efetuado pelo
+      destinatário aplicando o código gerado no campo Gift Cards / Coupon Code
+      durante o processo de pagamento de futuras compras na loja.
+
+
+Critérios de aceite:
+   ●​ Deve recusar a adição ao carrinho quando qualquer um dos quatro campos
+       obrigatórios (Recipient's Name, Recipient's Email, Your Name, Your Email)
+       estiver em branco ou contendo e-mail malformado, exibindo a(s)
+       mensagem(ns) específica(s) na barra superior: "Enter valid recipient name",
+       "Enter valid recipient email", "Enter valid sender name" ou "Enter valid
+       sender email".
+
+
+
+                                                                                  18
+   ●​ Deve permitir a inclusão no carrinho com o campo Message em branco, sem
+      interferir na validação dos demais campos.
+   ●​ Deve recusar a adição ao carrinho quando o campo Qty for preenchido com
+      zero, valores negativos, decimais ou deixado em branco, exibindo a
+      mensagem de erro "Quantity should be positive".
+   ●​ Deve impedir a adição do produto ao carrinho e desabilitar/ocultar a
+      submissão quando o item estiver sinalizado como sem estoque (Out of stock).
+   ●​ Deve adicionar o produto ao carrinho, incrementar o contador de itens no
+      cabeçalho da página (Shopping cart), vincular os dados do formulário ao item
+      e exibir a notificação de confirmação "The product has been added to your
+      shopping cart" somente quando todos os quatro campos forem válidos, a
+      quantidade for inteira >= 1 e houver estoque.
+   ●​ Não deve alterar o contador do cabeçalho nem inserir o item no carrinho caso
+      ocorra qualquer falha de validação de dados, quantidade ou estoque.
+   ●​ Deve salvar os dados de remetente, destinatário e mensagem junto ao item do
+      carrinho para garantir que o envio do e-mail com o voucher de resgate ocorra
+      exclusivamente após a conclusão do checkout e confirmação do pagamento.
+
+
+
+
+    [US004] Configurar e adicionar computador personalizado ao carrinho
+
+Descrição:
+
+Eu, enquanto visitante ou cliente
+Quero escolher os componentes de hardware e software disponíveis na página do
+produto e a quantidade desejada
+Para adquirir um computador montado com a combinação de itens da minha
+escolha.
+
+
+
+Ator                                Visitante ou cliente autenticado
+
+Prioridade                          Alta
+
+
+
+
+                                                                                 19
+Entradas e pré-condições:
+
+   ●​ O produto *Build your own computer* está publicado, com disponibilidade
+      *In stock* e indicação de *Free shipping*.
+
+   ●​ Atributos obrigatórios (marcados com \*): Processor, RAM, HDD e OS.
+
+   ●​ Atributo opcional: Software (Microsoft Office, Acrobat Reader, Total
+      Commander).
+
+   ●​ Campo Qty (padrão 1) e botão *Add to cart*.
+
+   ●​ Preço-base observado: 1200.00.
+
+
+Saídas e pós-condição:
+
+   ●​ Em sucesso, o computador configurado entra no carrinho e o sistema notifica
+      “The product has been added to your shopping cart”.
+   ●​ Em fracasso por quantidade inválida, o item não é adicionado e o sistema
+      informa “Quantity should be positive”.
+
+
+Cenários de Sucesso -               Dado que o usuário abre *Build your own
+Configuração   completa     com     computer*
+quantidade   positiva          -
+CE001(US004)                        E as opções obrigatórias Processor, RAM,
+                                    HDD e OS estão selecionáveis
+                                    Quando o usuário mantém ou altera essas
+                                    opções (ex.: processador 2.5 GHz, 8 GB, 400
+                                    GB, Windows 10)
+                                    E (opcionalmente) marca itens de Software
+                                    E informa quantidade maior que zero
+                                    E aciona *Add to cart*
+                                    Então o sistema exibe “The product has been
+                                    added to your shopping cart”
+                                    E o item configurado passa a constar no
+                                    carrinho
+
+Cenários de Fracasso -              Dado que o usuário está na página do
+                                    produto Build your own computer
+Quantidade       inválida       -
+CE002(US004)
+
+                                                                                  20
+                                  Quando informa o valor 0, um número
+                                  negativo (ex.: -1), um valor decimal (ex.:
+                                  1.5), caracteres alfanuméricos ou deixa o
+                                  campo Qty em branco
+                                  E aciona o botão Add to cart
+                                  Então o sistema impede a inclusão do
+                                  produto no carrinho
+                                  E não altera o contador do cabeçalho
+                                  E exibe no topo da tela a mensagem de erro
+                                  "Quantity should be positive".
+
+Cenários de Fracasso -            Dado que o produto configurável esteja com
+                                  saldo de estoque zerado na base de dados
+Tentativa de adição de produto
+sem estoque - CE003(US004)        Quando o usuário navega até a página de
+                                  detalhes do produto
+                                  Então o sistema exibe o sinalizador "Out of
+                                  stock"
+                                  E desabilita ou oculta o botão Add to cart,
+                                  impedindo a adição ao carrinho.
+
+Campos obrigatórios:
+
+      ● Processor (\*)
+
+      ● RAM (\*)
+
+      ● HDD (\*)
+
+      ● OS (\*)
+
+      ● Qty (inteiro positivo)
+
+      ● Software é opcional e pode combinar Microsoft Office [+50.00], Acrobat
+      Reader [+10.00] e Total Commander [+5.00]
+
+
+Regra de Negócio:
+   ●​ RN19. Os atributos Processor, RAM, HDD e OS são de preenchimento
+      obrigatório para a composição do produto. Para evitar submissões
+      incompletas, a aplicação carrega a página com opções válidas
+      pré-selecionadas por padrão em cada um desses grupos.
+
+
+
+                                                                                21
+   ●​ RN20. As opções do grupo Software (Microsoft Office, Acrobat Reader,
+      Total Commander) são adicionais opcionais. O usuário pode selecionar
+      nenhuma, uma ou múltiplas opções sem impedir a adição do item ao
+      carrinho.
+   ●​ RN21. Variações pagas alteram o preço de referência (ex.: 400 GB [+100.00],
+      Windows 10 [+60.00], 8 GB [+60.00]).
+   ●​ RN22. O campo Qty exige obrigatoriamente um número inteiro positivo
+      (maior ou igual a 1). Qualquer entrada nula (0), inteira negativa, decimal, não
+      numérica ou campo em branco bloqueia a requisição e exibe a mensagem de
+      validação: "Quantity should be positive".
+   ●​ RN23. Se o item ou algum componente obrigatório estiver sem saldo de
+      estoque (Out of stock), a aplicação exibe o alerta de indisponibilidade e
+      desabilita a submissão ao carrinho.
+   ●​ RN24. Quando todas as seleções e a quantidade atendem às regras RN19 a
+      RN23, o computador personalizável é inserido no carrinho com suas
+      especificações gravadas, o contador de itens no cabeçalho é incrementado e a
+      notificação de confirmação é exibida: "The product has been added to your
+      shopping cart".
+
+
+Critérios de aceite:
+   ●​ Deve carregar a página com opções padrão pré-selecionadas nos campos
+       obrigatórios (Processor, RAM, HDD, OS), garantindo que o formulário inicie
+       em estado válido.
+   ●​ Deve permitir adicionar o produto ao carrinho independentemente do grupo
+       Software estar totalmente desmarcado ou com um ou mais itens selecionados.
+   ●​ Deve recusar a adição ao carrinho e exibir a mensagem "Quantity should be
+       positive" sempre que o campo Qty for menor ou igual a zero (≤ 0), decimal,
+       texto alfanumérico ou estiver vazio.
+   ●​ Deve desabilitar o botão Add to cart e exibir o indicador "Out of stock" caso
+       o produto não possua saldo disponível em estoque.
+   ●​ Deve somar corretamente os acréscimos financeiros dos componentes
+       selecionados ao preço-base do produto e respeitar o atributo de frete grátis
+       (Free shipping).
+   ●​ Deve adicionar o computador configurado ao carrinho, persistir a lista de
+       componentes escolhidos, atualizar o contador no cabeçalho (Shopping cart) e
+       exibir a mensagem de sucesso "The product has been added to your shopping
+       cart" somente quando a quantidade for um inteiro ≥ 1 e houver estoque.
+
+
+
+
+     [US005] Aplicar cupom de desconto ou código de gift card no carrinho
+
+
+                                                                                    22
+Descrição:
+
+Eu, enquanto visitante ou cliente com ao menos um item no carrinho
+Quero informar um cupom de desconto ou um código de gift card
+Para reduzir o total do pedido quando o código for válido
+
+Ator                                 Visitante ou cliente autenticado com carrinho
+                                     não vazio
+
+Prioridade                           Média
+
+Entradas e pré-condições:
+
+   ●​ Existe ao menos um produto no *Shopping cart* (ex.: livro *Computing and
+      Internet*).
+
+   ●​ A página `/cart` exibe os blocos *Discount Code* (“Enter your coupon here”)
+      e *Gift Cards* (“Enter gift card code”), com os botões *Apply coupon* e
+      *Add gift card*.
+
+   ●​ O subtotal atual do pedido está visível (Sub-Total, Shipping, Tax, Total).
+
+
+Saídas e pós-condição:
+
+   ●​ Código válido: O sistema registra a aplicação do benefício e insere uma linha
+      de desconto ou abate no resumo de totais (ex.: Discount: -
+      10. 00 𝑜𝑢 𝐺𝑖𝑓𝑡𝐶𝑎𝑟𝑑: −25.00); O valor final em Total é recalculado segundo
+      a fórmula: Total=Sub-Total−Desconto/Crédito+Shipping+Tax; O sistema
+      exibe no topo da página a barra de notificação verde com a confirmação de
+      aplicação do código.
+   ●​ Código inválido: O valor de Total permanece inalterado e nenhum
+      abatimento é inserido no resumo do pedido; A estrutura e os itens já presentes
+      no carrinho são preservados integralmente (sem remoção de produtos); O
+      sistema exibe no topo da página a barra de notificação vermelha contendo a
+      mensagem: "The coupon code you entered couldn't be applied to your order".
+
+
+Cenários de Sucesso -                Dado que o usuário possui ao menos um item
+Código aceito reduz o total do       no carrinho
+pedido - CE001(US005)
+                                     E visualiza Sub-Total, Shipping, Tax e Total
+                                     sem descontos aplicados
+
+
+
+                                                                                    23
+                                      Quando informa um código ativo, não
+                                      expirado e com saldo disponível (ex.: cupom
+                                      50OFF ou gift card GC-100-VALIDO) no
+                                      campo correspondente
+                                      E aciona *Apply coupon* ou *Add gift card*
+                                      Então o sistema aplica o benefício
+                                      E atualiza o resumo do pedido (linha de
+                                      desconto e/ou Total reduzido)
+                                      E exibe a barra de notificação verde de
+                                      sucesso.
+
+Cenários de Fracasso -                Dado que o usuário possui itens no carrinho
+Código inexistente ou inaplicável -   Quando informa um código que não existe
+CE002(US005)                          ou não se aplica (ex.: `INVALIDO123` ou
+                                      `ABCDEFGH`)
+                                      E aciona *Apply coupon* ou *Add gift
+                                      card*
+                                      Então o sistema não altera os valores de
+                                      Sub-Total, Shipping, Tax ou Total
+                                      E não remove os produtos do carrinho
+                                      E exibe a mensagem de validação: “The
+                                      coupon code you entered couldn't be applied
+                                      to your order”
+
+Cenários de Fracasso -                Dado que o usuário possui itens no carrinho
+                                      na página /cart
+Submissão de campo de código
+em branco ou contendo apenas          Quando aciona o botão Apply coupon ou
+espaços - CE003(US005)                Add gift card sem preencher o campo
+                                      correspondente ou inserindo apenas espaços
+                                      em branco
+                                      Então o sistema bloqueia o processamento
+                                      da requisição
+                                      E mantém o resumo do pedido inalterado
+                                      E exibe a mensagem de erro: "The coupon
+                                      code you entered couldn't be applied to your
+                                      order".
+
+Cenários de Fracasso -                Dado que o carrinho de compras do usuário
+                                      não possui nenhum produto (0 itens)
+
+
+                                                                                     24
+Tentativa de submissão com           Quando o usuário navega até a rota /cart
+carrinho vazio - CE004(US005)        Então a aplicação exibe a mensagem "Your
+                                     Shopping Cart is empty!"
+                                     E oculta os blocos de inserção de Discount
+                                     Code e Gift Cards, impedindo a submissão
+                                     de códigos fora do fluxo de montagem do
+                                     pedido.
+
+Campos obrigatórios:
+
+           ●​ Discount Code — Opcional por submissão isolada, exige código
+              alfanumérico ativo.
+           ●​ Gift Card Code — Opcional por submissão isolada, exige código
+              alfanumérico ativo.
+           ●​ Itens no Carrinho — Obrigatório (>= 1 produto).
+
+
+Regra de Negócio:
+   ●​ RN25. Um cupom de desconto ou código de gift card é considerado válido e
+      aplicável se, e somente se: Estiver cadastrado e com status ativo no banco de
+      dados da loja; Estiver dentro do período de validade (não expirado); Possuir
+      saldo residual positivo disponível (para gift cards); Atender aos critérios de
+      elegibilidade do pedido (ex.: valor mínimo de carrinho ou categorias
+      cobertas); Não ter atingido o limite máximo de resgates permitidos por
+      cliente/pedido.
+   ●​ RN26. A aplicação deve remover espaços em branco nas extremidades
+      (trimming) e tratar a verificação de cupons e gift cards de forma
+      case-insensitive (ex.: 50off e 50OFF devem ser reconhecidos como o mesmo
+      código).
+   ●​ RN27. A aplicação deve remover espaços em branco nas extremidades
+      (trimming) e tratar a verificação de cupons e gift cards de forma
+      case-insensitive (ex.: 50off e 50OFF devem ser reconhecidos como o mesmo
+      código).
+   ●​ RN28. As ações de submissão dos botões Apply coupon e Add gift card
+      utilizam o mesmo componente global de notificação de falha. Portanto,
+      qualquer recusa por código inexistente, expirado, sem saldo, em branco ou
+      mal informado exibe obrigatoriamente a mensagem padronizada: "The
+      coupon code you entered couldn't be applied to your order".
+   ●​ RN29. A aplicação de um código válido insere uma linha de abatimento e
+      altera exclusivamente a composição do valor final em Total, respeitando a
+      fórmula: Total= (0,Sub-Total-Desconto+Shipping+Tax)
+
+
+
+                                                                                   25
+   ●​ RN30. A rejeição de um cupom de desconto ou gift card não afeta a sessão
+      do usuário nem altera a lista ou a quantidade de produtos já presentes no
+      Shopping cart.
+   ●​ RN31. A funcionalidade de aplicar cupons e gift cards é dependente da
+      existência de um pedido em montagem. Caso o carrinho seja esvaziado, a rota
+      /cart oculta/desabilita os formulários de entrada de código e apresenta a
+      mensagem "Your Shopping Cart is empty!".
+
+
+Critérios de aceite:
+   ●​ Deve disponibilizar na página /cart dois blocos de entrada independentes e
+       distinguíveis no código HTML (discount coupon code com o botão
+       name="applydiscountcouponcode" e gift card coupon code com o botão
+       name="applygiftcardcouponcode").
+   ●​ Deve manter os valores de Sub-Total, Shipping, Tax e Total inalterados e
+       exibir a mensagem "The coupon code you entered couldn't be applied to your
+       order" para qualquer entrada de código inexistente, expirado, com saldo
+       zerado ou preenchido com espaços/vazio em ambas as ações (Apply coupon e
+       Add gift card).
+   ●​ Deve aceitar o código válido (ex.: 50OFF), inserir a linha discriminada de
+       abate no resumo do pedido e recalcular o valor final do Total sem alterar os
+       valores base de Sub-Total, Shipping e Tax.
+   ●​ Deve reconhecer códigos válidos digitados em letras maiúsculas ou
+       minúsculas e desconsiderar espaços inseridos antes ou depois do texto.
+   ●​ Não deve remover produtos nem alterar as quantidades do carrinho quando
+       um código for recusado.
+   ●​ Deve ocultar ou desabilitar a exibição dos blocos de entrada de cupons e gift
+       cards quando o carrinho possuir 0 itens.
+
+
+
+
+   [US006] Iniciar checkout com aceite dos Termos de Serviço e validação de
+                               Billing Address
+
+Descrição:
+
+Eu, enquanto visitante ou cliente com itens no carrinho
+Quero iniciar o checkout somente depois de aceitar os Terms of service
+Para concluir o pedido em conformidade com as condições de uso da loja
+
+Ator                                 Visitante (checkout como guest) ou cliente
+
+
+                                                                                  26
+                                    autenticado
+
+Prioridade                          Essencial
+
+Entradas e pré-condições:
+
+   ●​ O carrinho contém ao menos um item.
+   ●​ A página `/cart` exibe o checkbox “I agree with the terms of service and I
+      adhere to them unconditionally (read)” e o botão *Checkout*.
+   ●​ Para usuários visitantes (não autenticados), o acionamento válido de
+      Checkout direciona para a tela intermediária de decisão (/login), que
+      disponibiliza três opções: Checkout as Guest (Botão para prosseguir sem
+      cadastro); Register (Botão para criar conta); Returning Customer / Log in
+      (Formulário de credenciais de acesso).
+   ●​ Para usuários autenticados, o acionamento válido de Checkout redireciona
+      diretamente para a rota do checkout unificado (/onepagecheckout).
+
+
+Saídas e pós-condição:
+
+   ●​ Com o checkbox dos termos marcado:​
+      Se visitante: avança para a tela /login, e ao selecionar Checkout as Guest, é
+      direcionado ao Passo 1 (Billing Address) da página /onepagecheckout.​
+      Se autenticado: avança diretamente ao Passo 1 (Billing Address) da página
+      /onepagecheckout, pré-carregando os dados de endereço existentes na conta
+      (se houver).
+   ●​ Sem o checkbox dos termos marcado:​
+      O fluxo de checkout é bloqueado, a aplicação permanece na rota /cart e exibe
+      uma janela modal/diálogo com o título "Terms of service" e a mensagem:
+      "Please accept the terms of service before the next step.".
+   ●​ No formulário Billing Address (Passo 1 do /onepagecheckout):​
+      O preenchimento correto dos campos obrigatórios e o acionamento do botão
+      Continue gravam os dados de cobrança e liberam o avanço para o Passo 2
+      (Shipping Address).​
+      A omissão de campos obrigatórios ou a inserção de formatos inválidos (ex.:
+      e-mail mal informado) bloqueia o avanço e exibe as mensagens de erro em
+      texto vermelho logo abaixo dos respectivos campos.
+
+
+Cenários de Sucesso -               Dado que o usuário não está autenticado e
+Início de checkout como Visitante   possui itens no carrinho na página /cart
+(Guest) após aceite dos termos -
+CE001(US006)                        E o checkbox "I agree with the terms of
+                                    service..." está marcado
+
+
+                                                                                  27
+                                   Quando aciona o botão Checkout
+                                   E seleciona a opção Checkout as Guest na tela
+                                   intermediária
+                                   Então o sistema direciona o usuário para a rota
+                                   /onepagecheckout
+                                   E apresenta o Passo 1 (Billing Address)
+                                   habilitado para preenchimento.
+
+
+
+Cenários de Sucesso -              Dado que o usuário está autenticado na loja
+                                   e possui itens no carrinho na página /cart
+Início de checkout como Cliente
+Autenticado após aceite dos        E o checkbox "I agree with the terms of
+termos - CE002(US006)              service..." está marcado
+                                   Quando aciona o botão Checkout
+                                   Então o sistema direciona diretamente para a
+                                   rota /onepagecheckout
+                                   E exibe o Passo 1 (Billing Address)
+                                   pré-carregado com as informações do cliente.
+
+Cenários de Sucesso -              Dado que o usuário (visitante ou
+                                   autenticado) está no Passo 1 (Billing
+Avanço do Passo 1 (Billing         Address) do checkout
+Address) com dados válidos -
+CE003(US006)                       Quando preenche todos os campos
+                                   obrigatórios (First name, Last name, Email,
+                                   Country, City, Address 1, Zip / postal code,
+                                   Phone number) com dados válidos
+                                   E aciona o botão Continue do bloco Billing
+                                   Address
+                                   Então o sistema salva as informações de
+                                   cobrança
+                                   E colapsa o Passo 1 e expande o Passo 2
+                                   (Shipping Address).
+
+Cenários de Fracasso -             Dado que o usuário possui itens no carrinho
+                                   na página /cart
+Tentativa de checkout sem marcar
+o aceite dos termos            -   E o checkbox "I agree with the terms of
+CE004(US006)                       service..." está desmarcado
+                                   Quando aciona o botão Checkout
+                                   Então o sistema não avança para o checkout
+
+                                                                                   28
+                                     E abre uma janela modal com o título
+                                     "Terms of service" e a mensagem "Please
+                                     accept the terms of service before the next
+                                     step.".
+
+Cenários de Fracasso -               Dado que o usuário está no Passo 1 (Billing
+                                     Address) da página /onepagecheckout
+Submissão de Billing Address com
+campos obrigatórios ausentes ou      Quando aciona o botão Continue deixando
+inválidos - CE005(US006)             um ou mais campos obrigatórios em branco
+                                     ou informando um e-mail fora do formato
+                                     padrão (ex.: usuario.com)
+                                     Então o sistema não avança para o Passo 2
+                                     (Shipping Address)
+                                     E exibe as mensagens de erro em vermelho
+                                     junto aos campos correspondentes: "First
+                                     name is required.", "Last name is required.",
+                                     "Email is required." (ou "Wrong email" para
+                                     formato inválido), "Country is required.",
+                                     "City is required", "Street address is
+                                     required", "Zip / postal code is required",
+                                     "Phone is required".
+
+
+
+Campos obrigatórios:
+
+           ●​ First name — “First name is required.”
+           ●​ Last name — “Last name is required.”
+           ●​ Email — “Email is required.”
+           ●​ Country — “Country is required.”
+           ●​ City — “City is required”
+           ●​ Street address — “Street address is required”
+           ●​ Zip / postal code — “Zip / postal code is required”
+           ●​ Phone — “Phone is required”
+
+
+Regra de Negócio:
+   ●​ RN32. O avanço para a etapa de identificação ou checkout é condicionado ao
+      aceite explícito do checkbox "I agree with the terms of service...". A ausência
+      de marcação bloqueia a transição de rota e dispara o modal "Terms of
+      service" com a mensagem "Please accept the terms of service before the next
+      step.".
+
+
+                                                                                     29
+   ●​ RN33. Usuários não autenticados que marcarem os termos são direcionados
+      para a rota /login, devendo optar por Checkout as Guest (sem registro de
+      conta), Register (criar nova conta) ou efetuar login (Returning Customer).
+   ●​ RN34. O processo de checkout da aplicação ocorre de forma unificada na rota
+      /onepagecheckout, constituído estritamente pelas seguintes 6 etapas
+      ordenadas:
+      Billing Address (Endereço de cobrança)
+      Shipping Address (Endereço de entrega)
+      Shipping Method (Forma e taxa de envio)
+      Payment Method (Seleção da forma de pagamento)
+      Payment Information (Dados/instruções do pagamento)
+      Confirm Order (Revisão final e emissão do pedido)
+      Nota: A conclusão com sucesso do pedido redireciona o usuário para a
+      página /checkout/completed.
+   ●​ RN35. O avanço do Passo 1 (Billing Address) para o Passo 2 (Shipping
+      Address) exige que todos os 8 campos obrigatórios da tabela acima estejam
+      preenchidos com formatos válidos. O não atendimento de qualquer um dos
+      campos retém o usuário na primeira etapa e exibe a mensagem de validação
+      correspondente.
+   ●​ RN36. O aceite dos termos e o preenchimento do Billing Address constituem
+      a fase inicial do pedido, não equivalente à finalização da compra. O pedido só
+      é efetivamente emitido e gravado no banco de dados após a conclusão da
+      etapa 6 (Confirm Order).
+
+
+Critérios de aceite:
+   ●​ Bloqueio por falta de aceite nos termos: Deve impedir a transição para a tela
+       de login ou checkout e exibir a janela modal "Terms of service" com a
+       mensagem "Please accept the terms of service before the next step." quando o
+       botão Checkout for acionado com o checkbox desmarcado.
+   ●​ Deve direcionar o usuário não autenticado para a página de opções (/login —
+       Checkout as Guest, Register, Login) e o usuário autenticado diretamente para
+       a rota /onepagecheckout ao clicar em Checkout com os termos marcados.
+   ●​ Deve apresentar a página /onepagecheckout com a estrutura exata de 6 passos
+       (Billing Address, Shipping Address, Shipping Method, Payment Method,
+       Payment Information, Confirm Order).
+   ●​ Deve rejeitar o avanço do Passo 1 caso qualquer um dos campos obrigatórios
+       (First name, Last name, Email, Country, City, Address 1, Zip / postal code,
+       Phone number) esteja ausente ou se o e-mail estiver fora do formato válido,
+       exibindo as respectivas mensagens de erro em vermelho ("First name is
+       required.", "Wrong email", etc.).
+   ●​ Deve salvar os dados de cobrança e liberar a navegação para o Passo 2
+       (Shipping Address) somente quando todas as validações do Billing Address
+       forem satisfeitas.
+
+                                                                                   30
+●​ Deve garantir que o aceite dos termos e preenchimento de endereço não
+   finalizem o pedido, exigindo a passagem pelas etapas subsequentes até a
+   confirmação na rota /checkout/completed.
+
+
+
+
+                                                                         31
+              ESSA PARTE SERÁ USADA NA SEGUNDA PARTE
+
+
+<<EXEMPLO DE CASOS DE TESTE>>
+
+
+Caso de Teste 1.1: Login com Email e Objetivo: Verificar se o sistema realiza o
+Senha Corretos (CT01.1)              login corretamente com um email e senha
+                                     válidos.
+                                     Entradas:
+                                         ●​ Email: usuario@exemplo.com
+                                         ●​ Senha: senhaValida123
+                                     Passos:
+                                         1.​ Navegar para a tela de login.
+                                         2.​ Preencher o campo email com
+                                             usuario@exemplo.com.
+                                         3.​ Preencher o campo senha com
+                                             senhaValida123.
+                                         4.​ Clicar no botão <Entrar>.
+                                     Saídas Esperadas:
+                                         ●​ Mensagem de sucesso: “Login
+                                             realizado com sucesso.”
+                                         ●​ Redirecionamento para a tela
+                                             inicial do sistema.
+                                     Resultado Esperado: O sistema deve
+                                     exibir a mensagem de sucesso e
+                                     redirecionar para a tela inicial.
+
+Caso de Teste 1.2 Login com Email e Objetivo: Verificar se o sistema lida
+Senha Corretos (Espaços Adicionais) corretamente com espaços adicionais no
+(CT01.2)                            início ou no final do email ou senha.
+                                    Entradas:
+                                        ●​ Email: ‘ usuario@exemplo.com’
+                                        ●​ Senha: ‘senhaValida123 ‘
+                                    Passos:
+                                        1.​ Navegar para a tela de login.
+                                        2.​ Preencher o campo email com
+                                            usuario@exemplo.com           (com
+                                            espaços).
+                                        3.​ Preencher o campo senha com
+                                            senhaValida123 (com espaços).
+                                        4.​ Clicar no botão <Entrar>.
+                                    Saídas Esperadas:
+                                        ●​ Mensagem de sucesso: “Login
+                                            realizado com sucesso.”
+
+                                                                             32
+                                          ●​ Redirecionamento para a tela
+                                              inicial do sistema.
+                                      Resultado Esperado: O sistema deve
+                                      tratar os espaços adicionais corretamente,
+                                      exibir a mensagem de sucesso e
+                                      redirecionar para a tela inicial.
+Caso de Teste 2.1 – Login com formato Objetivo: Verificar o tratamento de erro
+do email inválido (CT02.1)            quando o email fornecido não está em um
+                                      formato válido.
+                                      Entradas:
+                                          ●​ Email: usuario@exemplo
+                                          ●​ Senha: senhaIncorreta
+                                      Passos:
+                                          1.​ Navegar para a tela de login.
+                                          2.​ Preencher o campo email com
+                                              usuario@exemplo             (email
+                                              inválido).
+                                          3.​ Preencher o campo senha com
+                                              senhaIncorreta.
+                                          4.​ Clicar no botão <Entrar>.
+                                      Saídas Esperadas:
+                                          ●​ Mensagem de erro: “Usuário e/ou
+                                              senha incorretos.”
+                                      Resultado Esperado: O sistema deve
+                                      exibir a mensagem de erro e não permitir
+                                      o acesso.
+Caso de Teste 2.2 Login com senha Objetivo: Verificar o tratamento de erro
+incorreta (CT02.2)                    quando a senha fornecida está incorreta.
+                                      Entradas:
+                                          ●​ Email: usuario@exemplo.com
+                                          ●​ Senha: senhaErrada
+                                      Passos:
+                                          1.​ Navegar para a tela de login.
+                                          2.​ Preencher o campo email com
+                                              usuario@exemplo.com.
+                                          3.​ Preencher o campo senha com
+                                              senhaErrada.
+                                          4.​ Clicar no botão <Entrar>.
+                                      Saídas Esperadas:
+                                          ●​ Mensagem de erro: “Usuário e/ou
+                                              senha incorretos.”
+                                      Resultado Esperado: O sistema deve
+                                      exibir a mensagem de erro e não permitir
+                                      o acesso.
+
+                                                                              33
+34
+2.​      Recursos
+
+2.1​     Ambiente de testes
+Descrever nesta seção os ambientes e requisitos necessários para construção e execução
+dos testes. Ex.
+      ●​ (M1) A máquina do desenvolvedor deverá possuir o plugin XYZ ou a biblioteca
+         WZX
+      ●​ A máquina deverá possuir um navegador Firefox para os testes o Selenium
+      ●​ Deverá ser disponibilizado um servidor com as seguintes características
+
+
+O ideal é descrever qual a finalidade para cada requisito. Onde deverá ser apontado em
+que nível o recurso será utilizado.
+
+2.2​     Pessoas envolvidas
+Descrever nesta seção as pessoas necessárias e o nível de envolvimento para execução
+do projeto de teste.
+
+
+                         Tabela 1: Pessoas envolvidas no projeto X
+              Nome                    Função no Projeto               Ambiente
+ João                           Analista de requisitos e testador       M1
+
+
+
+
+2.3​     Responsabilidades
+Incluir o cronograma de quando cada teste deverá ser construído e executado.
+
+
+
+
+                                                                                   35
+           Tabela 2: Responsabilidades das pessoas envolvidas no projeto X
+ Nome                         Atividades                   Cronograma
+                              Desenvolver US01, US02       01/01 a 02/01
+                              Preparar testes T02,T03      01/01 a 02/01
+            João
+                              Testes manuais T04,T05       01/01 a 02/01
+                              Testes automáticos T04,T05   01/01 a 02/01
+
+
+            Maria
+
+
+
+
+3.​     Relatório de Testes de Caixa Preta
+
+3.1​    Plano de Teste de Caixa Preta
+Documentar pessoas envolvidas e sua responsabilidade, funcionalidades atribuídas para
+teste para cada pessoa, equipamentos e softwares utilizados para a realização dos testes,
+cronograma aplicado, local da realização dos testes, observações durante a realização
+das atividades.
+
+
+
+
+3.2​    Aplicação de Técnicas de Teste e Definição de Casos de Teste
+Documentar o passo a passo de aplicação das seguintes técnicas para a geração de casos
+de teste para cada uma das funcionalidades implementadas.
+​      Técnica de teste funcional, aplicando os critérios de particionamento por classes
+de equivalência, análise de valor limite, grafo de causa efeito (quando aplicável).
+​        ​      Documentar o processo de execução dos testes com figuras, tabelas,
+prints, links de vídeos, etc.
+
+
+
+                                                                                      36
+​       Apresentar os casos de teste e sua avaliação conforme exemplo da tabela a
+seguir. Os casos de teste definidos na tabela devem poder ser rastreados do processo de
+aplicação das técnicas de teste funcional.
+
+1.1​     Técnica de Análise de Classe de Equivalência
+​        Nesta seção, coloque os valores de análise de classe de equivalência.
+
+
+                         Tabela 3: Casos de classes de equivalência do sistema X
+        Caso de Teste            Condição de Entrada           Classe Válidas         Classes Inválidas
+(CT01.1)                        Tamanho de Caracteres         8 <= T <= 64           T < 8 ou T > 64
+                                (T)
+(CT01.1)                        Tamanho nome (N)              N >=3                  N <3
+(CT01.2)                        Data da sessão (S)            01/01/0001             00/00/0000
+(CT01.2)                        Letra minúscula (M
+                                                              3 <= M <= 61           M < 3 ou M > 61
+
+
+
+
+3.3​     Técnica de análise de valor limite
+Nesta seção, coloque os valores de análise de valor limite.
+
+
+                    Tabela 4: Casos de técnica de análise do valor limite do sistema X
+    Caso de    Condição de Entrada            V.I. -1    V.      V.I. +1      V.S. -1 V.S. V.S. +1
+     Teste                                  (inválido)   I.     (válido)     (válido)      (inválido)
+(CT01.1) Tamanho de caracteres                  7         8        9            63       64       65
+              (T)
+(CT01.1) Tamanho nome (N)                       2         3        4          256        255      257
+(CT01.2)
+(CT01.2)
+
+
+                                                                                                          37
+ Caso de     Condição de Entrada            V.I. -1      V.         V.I. +1    V.S. -1 V.S. V.S. +1
+  Teste                                   (inválido)     I.        (válido)   (válido)      (inválido)
+
+
+
+
+3.4​   Técnica de Análise de Grafo Efeito
+
+
+Nesta seção, coloque as tabelas de decisão e as imagens do grafo de causa e efeito
+
+
+                       Tabela 5: Casos de causa e efeito do sistema X – CT01.1
+
+                   Salário (S)            <0              >=0                        >=0              >=0
+  Causa
+                   Horas (H)                                  <0               0<=H>160               >=160
+
+               Emitir erro                X                   X
+  Efeito                                                                             X
+            Receber por horas
+
+             Salário integral                                                                            X
+
+
+
+
+                       Tabela 6: Casos de causa e efeito do sistema X – CT01.1
+
+  Regra    Salário <       Salário ≥   Horas <         0 ≤ Horas <            Horas ≥           Ação
+    s          0               0         0                 160                 160
+
+  R1          X                  -         -                  -                  -         Receber Horas
+
+  R2           -                 X         -                  X                  -         Emitir erro
+
+  R3           -                 X        X                   -                  -         Salário
+                                                                                           integral
+
+  R4           -                 X         -                  -                 X          Emitir erro
+
+
+
+                                                                                                             38
+Figura 1: Casos de causa e efeito do sistema X
+
+
+
+
+                                                 39
+3.5​    Registros dos Casos de Testes Manuais
+        Nesta seção, coloque o registro de todos os casos de testes executados.
+
+
+                                                             Tabela 7: Casos de teste
+
+                                                                                                Resultado do   Resultado do    Resultado do
+                                                                  Valor da        Resultado      Testador 1     Testador 2      Testador 3
+   ID     Funcionalidade        Descrição         Entradas
+                                                                  Entrada         esperado       (Nome do        (Nome do       (Nome do
+                                                                                                 Testador)       Testador)      Testador)
+                                                                   Inserir                                         Data da
+                                                    Opção                                                        Execução:
+                                                                   Usuário                        Data da
+                                                                                  Mostrar a                     15/06/2018.
+                                Verificar a                                                      Execução:
+            Alteração de                                                          mensagem                         Mostra
+  T01                          validação dos                                                    15/06/2018.                         ...
+             Cadastro                                                              “Campo                        mensagem
+                                  campos            Nome          “” (Vazio)                     Executado
+                                                                                 obrigatório”                    incorreta –
+                                                                                                com sucesso
+                                                                                                                 Ver figura
+                                                                                                                    XX.
+Documentar os defeitos identificados com prints das telas do sistema.
+
+
+
+
+                                                                                                                                          1
+3.6​   Registro de Incidentes dos Testes Manuais
+Descrever se os defeitos foram corrigidos e documentar a correção.
+                                               Tabela 8: Relatório de Incidentes do Teste T02
+
+
+
+                                                                              Responsável       Prioridade de
+        ID                          Status
+                                                                           pela Identificação     correção
+
+
+
+
+                              Pronto para testar                                                                    Most
+       T02                                                                      Usuário2           Baixa
+                             Novamente / Aberto
+
+
+
+
+Ao executar o caso de teste T01, foi gerado o seguinte erro. O erro foi reproduzido xxxx
+
+
+
+
+                                                                                                                1
+Figura 1. Tela do sistema demonstrando o defeito
+
+
+
+
+                                                   2
+                        Tabela 9: Relatório de Incidentes do Teste T02
+
+
+
+                                                   Responsável           Prioridade de
+ID          Status                                                                                 Descr
+                                                pela Identificação         correção
+
+
+
+
+       Pronto para testar                                                                    Mostra mensa
+T02                                                  Usuário2               Baixa
+      Novamente / Aberto                                                                               fig
+
+
+
+
+                     Figura 1. Tela do sistema demonstrando o defeito
+
+
+                                                                                         3
+      Tabela 10: Relatório de Incidentes do Teste T02
+
+
+
+                                                  Responsável       Prioridade de
+ID            Status
+                                               pela Identificação     correção
+
+
+
+
+        Pronto para testar                                                          M
+T02                                                 Usuário2           Baixa
+       Novamente / Aberto
+
+
+
+
+                                                                            4
+                                            Figura 1. Tela do sistema demonstrando o defeito
+
+
+
+
+3.7​    Registros dos Casos de Testes Manuais
+        Nesta seção, coloque o registro de todos os casos de testes executados.
+
+
+
+                                                            Tabela 11: Casos de teste
+
+                                                                                              Resultado do   Resultado do   Resultado do
+                                                                  Valor da        Resultado    Testador 1     Testador 2     Testador 3
+   ID     Funcionalidade        Descrição         Entradas
+                                                                  Entrada         esperado      (Nome do       (Nome do      (Nome do
+                                                                                                Testador)      Testador)     Testador)
+                                Verificar a                                                      Data da        Data da
+            Alteração de                                          Inserir         Mostrar a
+  T01                          validação dos        Opção                                       Execução:      Execução:         ...
+             Cadastro                                             Usuário         mensagem
+                                  campos                                                       15/06/2018.    15/06/2018.
+
+                                                                                                                                       5
+                                                                                           Resultado do   Resultado do   Resultado do
+                                                               Valor da      Resultado      Testador 1     Testador 2     Testador 3
+   ID     Funcionalidade       Descrição        Entradas
+                                                               Entrada       esperado       (Nome do       (Nome do       (Nome do
+                                                                                            Testador)      Testador)      Testador)
+                                                                              “Campo        Executado        Mostra
+                                                                            obrigatório”   com sucesso     mensagem
+                                                  Nome        “” (Vazio)                                   incorreta –
+                                                                                                           Ver figura
+                                                                                                              XX.
+
+
+3.8​    Registro de Incidentes dos Testes Automáticos
+Descrever se os defeitos foram corrigidos e documentar a correção.
+                                             Tabela 12: Relatório de Incidentes do Teste T02
+
+
+                                                                                  Responsável                     Prioridade de
+                ID                                Status                                                                                      Descriç
+                                                                               pela Identificação                   correção
+
+
+
+
+                                            Pronto para testar                                                                          Mostra mensag
+               T02                                                                  Usuário2                         Baixa
+                                           Novamente / Aberto                                                                                     figu
+
+
+
+
+                                                                                                                                   6
+                      Figura 4. Tela do sistema demonstrando o defeito
+
+
+
+
+                            Tabela 13: Relatório de Incidentes do Teste T02
+
+
+                                                    Responsável               Prioridade de
+ID          Status                                                                                      Descrição do
+                                                 pela Identificação             correção
+
+
+
+
+       Pronto para testar                                                                         Mostra mensagem in
+T02                                                   Usuário2                   Baixa
+      Novamente / Aberto                                                                                    figura XX
+
+
+
+
+                                                                                              7
+                      Figura 5. Tela do sistema demonstrando o defeito
+
+
+                        Tabela 14: Relatório de Incidentes do Teste T02
+
+
+                                                 Responsável              Prioridade de
+ID          Status                                                                                  Descrição
+                                              pela Identificação            correção
+
+
+
+
+       Pronto para testar                                                                     Mostra mensagem
+T02                                                Usuário2                  Baixa
+      Novamente / Aberto                                                                                figura X
+
+
+
+
+                                                                                          8
+Figura 6. Tela do sistema demonstrando o defeito
+
+
+
+
+                                                   9
+3.9​   Finalização
+Apresentar relatório de finalização do processo de teste como sugerido abaixo:
+
+
+                              Relatório Resumo de Teste
+ Nome do projeto                              Sistema XY
+ Data início teste                            01/02/2025
+ Data fim teste                               02/03/2024
+ Descrição teste
+ Com a criação dos casos de teste previamente facilitou a detecção e a correção dos
+ erros. O relatório de incidência de teste demostrou de forma clara a correção do
+ programador e o momento certo para o retorno da equipe de teste, na qual foi
+ realizado o teste novamente.
+ Pessoas envolvidas
+ Usuário X, Usuário Y, Usuário Z
+ Número do teste
+ Casos de testes criados antes do teste       30
+ Casos de testes criado durante o teste 3
+ (manual)
+ Casos de testes criado durante o teste 2
+ (automático)
+ Casos de testes com erro                     20
+ Caos de testes enviados para correção        13
+ Percentual
+ Casos de testes executados                   100%
+ Casos de testes executados com sucesso       66,67%
+ Casos de testes com incidência de erro       43,33%
+ Casos de testes         corrigidos       pelo 0%
+ desenvolvedor
+
+
+
+
+                                                                                      1
+2.​    Conclusões
+
+3.1​   Resumo Geral
+Resumir as lições aprendidas do trabalho. Explicar como os conceitos aprendidos
+podem ser aplicados na vida de um profissional no desenvolvimento de software.
+
+3.2​   Percepção do Aluno 1 (deixar claro a percepção em relação aos
+       diferentes tipos de teste, caixa branca e preta)
+Cada aluno deverá ter um trecho identificado relatando sua percepção. O mesmo deverá
+indicar o que aprendeu, dificuldades, entre outros pontos com relação ao trabalho.
+....
+Observações: O aluno que não descrever suas conclusões perderá 2,0 pontos da
+nota final do trabalho.
+
+                                                                                  2
+3.​    Instruções Finais
+O trabalho deverá ser entregue no sistema SIGAA até as 23h55h do dia (a ser definido).
+Penalidade de: (a) 2 pontos de desconto se não entregue pelo colabWeb; e (b) Nota zero,
+após a data de entrega. Penalidade de: (a) 2 pontos de desconto se não entregue no
+horário; e (b) Nota zero, após a data de entrega.
+
+4.​    Referências ()
+Listar as referências utilizadas no trabalho no formato APA. Citar as referências ao
+longo do texto.
+
+
+
+
+                                                                                     3
+

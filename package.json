@@ -1,0 +1,15 @@
+{
+  "name": "demowebshop-testes",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Testes de caixa preta automatizados (Selenium WebDriver + Firefox) para o Demo Web Shop",
+  "type": "module",
+  "scripts": {
+    "test": "mocha",
+    "test:demo": "HEADED=1 mocha"
+  },
+  "devDependencies": {
+    "mocha": "^11.1.0",
+    "selenium-webdriver": "^4.27.0"
+  }
+}
