@@ -1,154 +1,109 @@
 # Script — Gabriel Santos Teixeira
 
-**Tempo alvo:** ~3 min de fala + ~2 min de vídeo  
-**Documento:** `_Trabalho_V_V_Teste_FINAL.pdf` (câmera + tela)  
+**Base:** roteiro enviado pela colega (Bloco 5), adaptado  
+**Quem passa a bola:** Raquel (não Ana Lívia)  
+**Documento:** `_Trabalho_V_V_Teste_FINAL.pdf`  
 **Vídeo:** `docs/apresentacao/suite-automatizada.mp4`
 
-Avance a página quando o script pedir. Fale como conversa — não leia números de coluna.
+Avance a página quando aparecer `[página …]`. O texto abaixo é o que você fala.
 
 ---
 
-## Texto para falar
+## 5.1 US005 — Cupom / gift card (CT05.1 a CT05.6)
 
-Obrigado, Raquel. Boa noite, professora, boa noite, pessoal. Eu fiquei responsável pelas User Stories **US005** e **US006**, pela construção e execução da suíte automatizada de todo o projeto e pela consolidação do relatório final.
+`[páginas 61 e 117 — grafo/tabela da US005 e, se quiser, a linha CT05.1 na tabela de registros]`
+
+Obrigado, Raquel. Boa noite, professora, boa noite, pessoal. Eu fiquei responsável pelas User Stories **US005** e **US006**, pela construção e execução da suíte automatizada para todo o projeto e pela consolidação do relatório final.
+
+Começando pela **US005** — aplicar cupom de desconto ou código de gift card no carrinho, regida pelas regras **RN25 a RN31**. Derivei **6** casos de teste, CT05.1 a CT05.6, combinando classes de equivalência, valores limite — 0 itens versus 1 ou mais no carrinho, e o comprimento útil do código depois do trim — e um grafo causa-efeito com **3 causas, 3 efeitos e 4 regras** de decisão.
+
+O **CT05.1** — aplicar cupom ou gift card válido com espaços nas bordas, como `' 50off '` ou `'GC-100-VALIDO'` — ficou **bloqueado** no manual e **pendente** (`it.skip`) no automático, porque o Demo Web Shop é ambiente público, sem códigos válidos publicados, e os exemplos da Parte 1 eram fictícios.
+
+Todos os **5** casos executáveis, CT05.2 a CT05.6, foram **100% aprovados** nas duas modalidades. Testamos cupom inexistente (`INVALIDO123` no CT05.2), gift card inexistente (`ABCDEFGH` no CT05.3), cupom em branco (CT05.4) e gift card só com 5 espaços (CT05.5). Em todos eles, como os dois botões compartilham o mesmo componente global de validação (**RN28**), o sistema exibiu exatamente *“The coupon code you entered couldn't be applied to your order”* e manteve produtos e valores do carrinho intactos. Já no **CT05.6**, com carrinho vazio, exibiu *“Your Shopping Cart is empty!”* e ocultou os blocos de inserção de códigos.
 
 ---
 
-### Páginas 32–35 — Quem sou eu no trabalho e o ambiente
+## 5.2 US006 — Checkout, termos e Billing (CT06.1 a CT06.6)
+
+`[páginas 62 e 118–119 — tabela da US006 e registros CT06]`
+
+Na **US006** — iniciar checkout com aceite dos Termos de Serviço e validação de Billing Address, regras **RN32 a RN36** — derivei mais **6** casos, CT06.1 a CT06.6. Como as entradas são sobretudo booleanas ou de obrigatoriedade e formato, a cobertura veio de classes de equivalência e de um grafo causa-efeito com **5 causas, 7 efeitos e 6 regras** de decisão.
+
+Todos os **6** casos foram **100% aprovados** no manual e no automático.
+
+No **CT06.1**, ao clicar em Checkout sem marcar o checkbox *Terms of service*, o sistema bloqueia o avanço em `/cart` e abre o modal *Terms of service* com a mensagem *“Please accept the terms of service before the next step.”*
+
+No **CT06.2**, como visitante com os termos aceitos, o sistema vai para a tela intermediária — URL `/login/checkoutasguest?returnUrl=%2Fcart` — com as três opções: Checkout as Guest, Register e Returning Customer. Ao escolher Checkout as Guest, segue para `/onepagecheckout` no Passo 1, com as 6 etapas visíveis.
+
+No **CT06.3**, como cliente autenticado com termos aceitos, o avanço vai direto para `/onepagecheckout` com o Billing pré-carregado. Observação do manual: o site público mantém estado compartilhado, e um endereço residual de outro checkout apareceu na conta nova. Removemos em `/customer/addresses` e repetimos o caso — a exclusão removeu o endereço, mas mostrou uma página de erro interno.
+
+Nos **CT06.4, CT06.5 e CT06.6** testamos o Passo 1, Billing Address: com os 8 campos válidos (CT06.4), o sistema salva a cobrança e expande o Passo 2, Shipping Address, sem finalizar o pedido; com os 8 campos em branco (CT06.5), exibe as 8 mensagens vermelhas de obrigatoriedade; e com e-mail inválido `usuario.com` (CT06.6), exibe *“Wrong email”* e mantém o usuário no Passo 1.
+
+---
+
+## 5.3 Suíte automatizada e SCR-01 / SCR-02
+
+`[página 32 — ambiente/stack; depois 134–137 — SCR-01, Figuras 37–38, SCR-02]`
 
 `[página 32]`
 
-Começo pelo ambiente. Testamos o **Demo Web Shop** público da Tricentis, pela internet, sem servidor próprio. Na máquina M1: Arch Linux, Chromium no manual, e na automação **Firefox** com **Node.js**, **Selenium**, **geckodriver** e **Mocha**.
+Sobre a suíte automatizada: foi construída na estação **M1** (Arch Linux) com **Node.js v24**, **selenium-webdriver 4.53**, **geckodriver**, **Mocha 11.8** e asserções nativas `node:assert/strict`, controlando o **Firefox 159** em headless — e também em modo visível para demonstração.
 
-`[páginas 33–35 — Tabelas 1 e 2]`
+Estruturamos o projeto com o padrão **Page Object** (`tests/paginas/` e `tests/specs/`), separando o mapeamento de elementos e ações das páginas das especificações de cada User Story. Isso **trouxe** organização, reuso e manutenção mais fácil, mantendo o teste de caixa preta: o Selenium só interage com a interface, como um usuário. Para evitar interferência no ambiente público, cada spec abre um Firefox limpo; a suíte da US006 limpa cookies antes de cada teste para isolar o carrinho; e os cadastros geram e-mails únicos com timestamp. A suíte completa executa os **58** casos — 55 rodados e 3 com `it.skip` — em cerca de **2 minutos**, com screenshots automáticos.
 
-Nas Tabelas 1 e 2 aparece a minha função: US005, US006 e a suíte Selenium. Na prática, preparei e executei os CT05 e CT06, montei a automação das seis user stories e consolidei o relatório — tudo em 19/11/2026. O **CT05.1** já aparece como bloqueado, e eu explico o porquê agora.
-
----
-
-### Página 61 — US005 (cupom e gift card)
-
-`[página 61 — Figura 10 e tabela da US005]`
-
-A **US005** é aplicar cupom ou código de gift card no carrinho. Derivei **seis** casos, CT05.1 a CT05.6, com classes de equivalência, valor limite — zero itens versus um ou mais no carrinho — e este **grafo causa-efeito**.
-
-O que este gráfico e esta tabela querem dizer, de forma simples: três perguntas sobre o carrinho.
-
-1. Tem item no carrinho?  
-2. O cupom é válido?  
-3. O gift card é válido?
-
-Conforme a resposta, o sistema faz uma de três coisas: avisa que o carrinho está vazio; recusa o código e mantém os valores; ou aplica o desconto.
-
-Na prática:
-- O **CT05.1**, código válido — por exemplo `' 50off '` ou `'GC-100-VALIDO'` — ficou **bloqueado** no manual e **pendente** no automático. O site público não tem cupom válido publicado; os exemplos da Parte 1 eram fictícios.
-- Os outros **cinco** casos passaram **100%** nas duas modalidades. Cupom inexistente, gift card inexistente, cupom em branco e gift card só com espaços: em todos, o sistema mostrou *“The coupon code you entered couldn't be applied to your order”* e **não alterou** o carrinho. Com o carrinho vazio, mostrou *“Your Shopping Cart is empty!”* e escondeu os blocos de código.
-
-Ou seja: para códigos inválidos e carrinho vazio, a loja se comportou exatamente como a especificação pedia. Só o caminho “código válido” não deu para exercitar no ambiente público.
-
----
-
-### Página 62 — US006 (checkout) — versão didática
-
-`[página 62 — tabela da US006]`
-
-A **US006** é iniciar o checkout: aceitar os termos e validar o endereço de cobrança. Também são **seis** casos, CT06.1 a CT06.6.
-
-Esta tabela parece cheia, mas a ideia é só uma: **cada coluna é um caminho do usuário**, do “tentei sair sem aceitar os termos” até “preenchi o billing errado”.
-
-Em linguagem de loja:
-
-- **Sem marcar os termos** → o sistema trava no carrinho e abre o aviso para aceitar.  
-- **Visitante com termos aceitos** → passa por uma tela intermediária e pode seguir como convidado.  
-- **Cliente já logado** → vai direto ao checkout, com billing.  
-- **Billing preenchido certo** → avança para o próximo passo, sem fechar o pedido.  
-- **Billing em branco** → oito avisos vermelhos, continua no mesmo passo.  
-- **E-mail inválido**, tipo `usuario.com` → mensagem *“Wrong email”*, também sem avançar.
-
-Todos os **seis** casos passaram no manual e no automático. O detalhe técnico importante — o script que lia a mensagem cedo demais — eu mostro daqui a pouco, no SCR-01.
-
----
-
-### Páginas 117–119 — O que a tabela de registros confirma
-
-`[páginas 117–119]`
-
-Aqui está a mesma história em formato de registro: uma linha por caso, com o que esperávamos e o que o manual e o Selenium obtiveram.
-
-Apontem comigo o **CT05.1**: bloqueado / pendente. Em seguida CT05.2 a CT05.6 e CT06.1 a CT06.4: **passou** dos dois lados. Nos **CT06.5 e CT06.6**, a própria tabela já avisa: passaram **depois** da correção do script, ver Figuras 37 e 38.
-
----
-
-### Páginas 32 (lembrar stack) + 134–137 — Suíte e SCR-01 / SCR-02
-
-`[pode voltar um instante à 32 se quiser mostrar a stack; senão siga na 134]`
-
-A suíte foi feita na M1 com Node, Selenium, Mocha e Firefox, no padrão **Page Object**: as páginas ficam em `tests/paginas/`, os casos em `tests/specs/`. Assim separamos “como clicar na tela” de “o que este caso verifica”. Continua sendo caixa preta — o Selenium só vê a interface, como um usuário — mas o código fica organizado e reutilizável.
-
-Cada spec abre um Firefox limpo; na US006 limpamos cookies para isolar o carrinho; e os cadastros usam e-mail único com timestamp. A suíte toda — 58 casos, 55 rodando e 3 com `it.skip` — leva cerca de **dois minutos** e grava screenshot de cada caso.
+`[tocar suite-automatizada.mp4 — opcional aqui ou depois dos SCRs; se preferir, toque agora e volte às páginas 134–137]`
 
 `[página 134]`
 
-Durante a automação encontramos **dois** defeitos no **próprio script**, não no Demo Web Shop.
+Durante o desenvolvimento da automação, detectamos e corrigimos **dois** defeitos nos próprios scripts, documentados como **SCR-01** e **SCR-02**.
 
-O **SCR-01**, nesta tabela: status **Corrigido**, prioridade alta. Nos CT06.5 e CT06.6, o botão Continue do one page checkout manda o billing por **AJAX** — aparece “Loading next step...”. A primeira versão do script lia as mensagens **antes** da resposta do servidor e gerava falso negativo. A correção foi uma **espera explícita** pela mensagem de erro ou pelo próximo passo.
+O **SCR-01** ocorreu nos CT06.5 e CT06.6: o botão Continue do One Page Checkout envia os dados por **AJAX** — aparece *“Loading next step...”* — e a primeira versão do script lia as mensagens de validação **antes** de o servidor responder, gerando falso negativo. Corrigimos trocando leitura imediata por **esperas explícitas** (`wait`) pela mensagem de erro ou pelo avanço de etapa.
 
 `[páginas 135–136]`
 
-A **Figura 37** mostra o CT06.5 depois da correção: billing em branco, oito mensagens, ainda no Passo 1.  
-A **Figura 38** mostra o CT06.6: *“Wrong email”*, sem avançar.
+A Figura **37** é o CT06.5 depois da correção: billing em branco e as oito mensagens. A Figura **38** é o CT06.6: *“Wrong email”*.
 
 `[página 137]`
 
-O **SCR-02** foi na busca, CT02.4: havia uma asserção a mais sobre o texto do campo após a consulta, critério que **não** estava na especificação. Removemos. Os dois SCRs entram no relatório como defeito de teste; **não** entram no zero por cento de correção do produto.
+O **SCR-02** ocorreu na primeira versão do CT02.4, que tinha uma asserção extra verificando se o texto digitado permanecia no campo de busca após a consulta — critério que **não** existia na especificação e que foi removido.
 
 ---
 
-### Vídeo da suíte
+## 5.4 Síntese, indicadores e conclusão
 
-`[tocar suite-automatizada.mp4]`
+`[páginas 141–143 — Finalização, Tabela 15 e Conclusões]`
 
-Agora a execução com Firefox visível. Enquanto roda: a maior parte passa; falham os casos que o grupo já mostrou — limites do cadastro, paginação, HDD; e três ficam pending, entre eles o nosso CT05.1.
+Para encerrar, a síntese do ciclo de testes:
 
----
+Dos **58** casos criados, **55** foram executados (**94,83%**) e **3** ficaram bloqueados/pendentes (**5,17%**).
 
-### Páginas 141–143 — Síntese e conclusão
+Em **ambas** as modalidades — manual e automatizada — obtivemos **46** aprovações (**83,64%** dos executados) e **9** reprovações (**16,36%**), coincidindo em **53** dos 55 casos rodados.
 
-`[página 141–142]`
+Na visão consolidada — união entre manual e automático — **45** casos aprovados nas duas modalidades e **10** casos distintos com divergência (**18,18%**), agrupados nos **5** incidentes do sistema (INC-01 a INC-05), que permanecem **Abertos** por ser sistema de terceiros, sem acesso para correção.
 
-Para fechar os números. Dos **58** casos, **55** rodaram — 94,83% — e **3** ficaram bloqueados. Em **cada** modalidade: **46** aprovações e **9** reprovações — 83,64% e 16,36% dos executados. No consolidado, **45** passaram nas duas e **10** divergiram, reunidos nos cinco incidentes do sistema, todos **abertos**, porque a loja é de terceiros. Correção pelo desenvolvedor: **0%**.
+Esse trabalho deixou **cinco** lições para a atuação em Engenharia de Software:
 
-A **Tabela 15** só organiza isso lado a lado: manual, automático e união dos dois.
-
-`[página 143]`
-
-Cinco lições que este trabalho deixa:
-
-1. **A especificação também se verifica** — ambiguidade e regra duplicada, achadas cedo, custam menos.  
-2. **Os valores-limite concentram defeito** — na US001, as falhas graves estavam nas bordas, inclusive gravar a conta e depois mostrar erro interno.  
-3. **Nem toda reprovação é bug de código** — cabe ao testador separar defeito do sistema, ajuste de especificação e falha do próprio script.  
-4. **Manual e automático se complementam** — a automação pega rigor e repetição; o olho humano pega efeito fora do oráculo, como a conta criada no CT01.15.  
-5. **O ambiente limita a cobertura** — sem cupom válido e sem estoque zerado, três casos não rodaram; em projeto real, isso pede homologação com massa controlada.
+1. **A especificação também deve ser verificada** — encontrar ambiguidades e regras duplicadas antes da execução reduz custos.  
+2. **Os valores-limite concentram os defeitos críticos** — na US001, todas as falhas estavam nos limites superiores e expuseram integridade ao gravar a conta antes do erro interno.  
+3. **Nem toda reprovação é defeito de código** — cabe ao testador classificar com neutralidade o que é bug do sistema (como o HTTP 500 após persistência), o que é ajuste de especificação (paginação de 8 itens, HDD sem pré-seleção) e o que é falha do próprio script.  
+4. **Manual e automatizado se complementam** — a automação dá velocidade, repetibilidade e rigor (como a paginação no CT02.1); a observação humana ainda pega efeito fora do oráculo (como a conta logada no CT01.15).  
+5. **O ambiente condiciona a cobertura** — daí a importância de homologação com massa de dados controlada em projetos reais.
 
 A suíte está no GitHub: **GabrielSTCC/demowebshop-testes**. Com isso encerramos. Obrigado.
 
 ---
 
-## Mapa rápido
+## Mapa página ↔ trecho
 
-| Página | Fale sobre |
+| Quando falar | Página |
 |---|---|
-| 32–35 | Ambiente + sua função nas Tabelas 1 e 2 |
-| 61 | US005 em linguagem simples: 3 perguntas → 3 respostas; CT05.1 bloqueado; 5/5 ok |
-| 62 | US006: cada caminho do checkout em português de loja (sem “coluna R5”) |
-| 117–119 | Confirmar na tabela: CT05.1 pendente; 06.5/06.6 após SCR-01 |
-| 134–137 | Suíte Page Object; SCR-01 AJAX; Figuras 37–38; SCR-02 |
-| vídeo | 46 / 9 / 3 |
-| 141–143 | Números + cinco lições + fechamento |
+| Abertura + US005 (grafo, CT05.1 bloqueado, 5/5 ok) | **61** (e **117** se quiser a linha CT05.1) |
+| US006 caso a caso | **62**, depois **118–119** |
+| Stack / Page Object | **32** |
+| Vídeo da suíte | `suite-automatizada.mp4` |
+| SCR-01, Figuras 37–38, SCR-02 | **134–137** |
+| Números + 5 lições | **141–143** |
 
-## O que mudou em relação à versão anterior
+## Ordem sugerida na tela
 
-- Página **62** sem jargão de “causa C1 / efeito com X”: só caminhos do usuário.  
-- US005 e US006 no tom do roteiro da colega (resultados, mensagens, 100% nos executáveis).  
-- Bloco de automação + SCR alinhado ao texto que ela mandou.  
-- Fechamento com as **cinco lições**, não só a Tabela 15.
+**61 → 117 → 62 → 118–119 → 32 → vídeo → 134 → 135–136 → 137 → 141–143**
